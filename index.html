@@ -16,39 +16,60 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Dentist",
-    "name": "최유정치과의원",
-    "alternateName": "최유정치과",
-    "url": "https://eujung1981-cpu.github.io/",
-    "telephone": "+82-43-920-7771",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "풍양로 120, 5층 (남천동)",
-      "addressLocality": "제천시",
-      "addressRegion": "충청북도",
-      "postalCode": "27174",
-      "addressCountry": "KR"
-    },
-    "foundingDate": "2017-09-21",
-    "medicalSpecialty": "Dentistry",
-    "openingHoursSpecification": [
+    "@graph": [
       {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        "opens": "09:00",
-        "closes": "18:00"
+        "@type": "Dentist",
+        "@id": "https://eujung1981-cpu.github.io/#clinic",
+        "name": "최유정치과의원",
+        "alternateName": "최유정치과",
+        "url": "https://eujung1981-cpu.github.io/",
+        "telephone": "+82-43-920-7771",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "풍양로 120, 5층 (남천동)",
+          "addressLocality": "제천시",
+          "addressRegion": "충청북도",
+          "postalCode": "27174",
+          "addressCountry": "KR"
+        },
+        "foundingDate": "2017-09-21",
+        "medicalSpecialty": "Dentistry",
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "09:00",
+            "closes": "18:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "09:00",
+            "closes": "14:00"
+          }
+        ],
+        "sameAs": [
+          "https://www.instagram.com/eujungdental/",
+          "https://www.instagram.com/choi_eujung_dental_office/",
+          "https://pf.kakao.com/_LxeMkX"
+        ],
+        "founder": { "@id": "https://eujung1981-cpu.github.io/#doctor" }
       },
       {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": "Saturday",
-        "opens": "09:00",
-        "closes": "14:00"
+        "@type": "Person",
+        "@id": "https://eujung1981-cpu.github.io/#doctor",
+        "name": "최유정",
+        "jobTitle": "대표원장",
+        "worksFor": { "@id": "https://eujung1981-cpu.github.io/#clinic" },
+        "award": "2026 덴트포토 어워드"
+      },
+      {
+        "@type": "Book",
+        "name": "Analogue Dentistry: 심미적이고 기능적인 직접 레진 수복",
+        "author": { "@id": "https://eujung1981-cpu.github.io/#doctor" },
+        "datePublished": "2021-06-01",
+        "isbn": "9788957418048"
       }
-    ],
-    "sameAs": [
-      "https://www.instagram.com/eujungdental/",
-      "https://www.instagram.com/choi_eujung_dental_office/",
-      "https://pf.kakao.com/_LxeMkX"
     ]
   }
   </script>
@@ -152,6 +173,52 @@
       font-size: 13px;
       color: var(--muted);
     }
+    .section-note {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table.fee-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    table.fee-table caption {
+      caption-side: top;
+      text-align: left;
+      font-size: 12px;
+      color: var(--muted);
+      padding-bottom: 6px;
+    }
+    table.fee-table th,
+    table.fee-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    table.fee-table thead th {
+      background: #f4f2ec;
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    table.fee-table tbody th {
+      font-weight: 600;
+    }
+    table.fee-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .fee-note {
+      margin: 12px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
     footer {
       text-align: center;
       font-size: 13px;
@@ -161,6 +228,7 @@
     @media (max-width: 520px) {
       dl { grid-template-columns: 1fr; gap: 4px 0; }
       dt { margin-top: 8px; }
+      table.fee-table th, table.fee-table td { padding: 6px 8px; font-size: 13px; }
     }
   </style>
 </head>
@@ -214,6 +282,78 @@
         <li><strong>구강 상태 기반의 정직한 설명</strong> — 실제 엑스레이와 구강 내 사진을 바탕으로 현재 상태와 가능한 선택지를 환자 눈높이에서 쉽게 설명합니다.</li>
         <li><strong>장기 유지와 예방 관리</strong> — 치료 직후뿐 아니라 시간이 지난 뒤의 유지 상태까지 고려하고, 국가구강검진과 정기 점검을 함께 안내합니다.</li>
       </ul>
+    </section>
+
+    <section id="doctor" aria-labelledby="doctor-title">
+      <h2 id="doctor-title">원장 약력</h2>
+      <p class="section-note">최유정 원장은 2017년 9월 제천 남천동에 최유정치과의원을 열고 진료하고 있습니다.</p>
+      <ul>
+        <li><strong>대한민국 치과의사</strong> — 2017년 최유정치과의원 개원</li>
+        <li><strong>2026 덴트포토 어워드</strong> — 덴트포토 임상포럼·케이스북 활동 회원 대상 수상 (2026년 10월)</li>
+        <li><strong>《Analogue Dentistry — 심미적이고 기능적인 직접 레진 수복》 공저</strong> (2021)</li>
+        <li><strong>DENTEX 2026 개원경영컨퍼런스 연자</strong> — 대한공중보건치과의사협의회 주최, '개원 필수 임상' 트랙 「보존·보철, 진단의 기준 너머에서 시작되는 이야기」 (2026년 1월, 코엑스)</li>
+        <li><strong>대한디지털치의학회(KADD) 2024 수요세미나 연자</strong> — 「Digital Gingival Molding &amp; Prosthetic Profile Contouring」 (2024년 6월)</li>
+        <li><strong>월간 《치과계》 「12번의 치아이야기」 연재</strong> — 2027년 1월호부터</li>
+        <li><strong>치과의사 대상 치아 프렙·수복 임상연수회 운영</strong> — 2025년부터</li>
+      </ul>
+    </section>
+
+    <section id="npay" aria-labelledby="npay-title">
+      <h2 id="npay-title">비급여 진료비용 안내</h2>
+      <p class="section-note">건강보험심사평가원 <a href="https://www.hira.or.kr/npay/index.do" target="_blank" rel="noopener noreferrer">비급여 진료비용 정보</a>에 공개된 최유정치과의원의 비급여 항목과 금액입니다. 건강보험심사평가원이 2026년 9월 3일 공개한 2026년 자료를 2026년 12월 29일 조회했습니다.</p>
+      <div class="table-wrap">
+        <table class="fee-table">
+          <caption>최유정치과의원 비급여 진료비용 (건강보험심사평가원 공개자료, 2026년 9월 3일 공개)</caption>
+          <thead>
+            <tr>
+              <th scope="col">비급여 항목</th>
+              <th scope="col">세부 구분</th>
+              <th scope="col">금액 (원)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">광중합형 복합레진 충전 · 마모</th>
+              <td>레진 충전(치경부)</td>
+              <td class="num">100,000</td>
+            </tr>
+            <tr>
+              <th scope="row" rowspan="2">광중합형 복합레진 충전 · 우식-1면</th>
+              <td>레진 충전(구치부)</td>
+              <td class="num">300,000</td>
+            </tr>
+            <tr>
+              <td>레진 충전(전치부)</td>
+              <td class="num">400,000</td>
+            </tr>
+            <tr>
+              <th scope="row">광중합형 복합레진 충전 · 우식-2면</th>
+              <td>레진 충전(구치부)</td>
+              <td class="num">300,000</td>
+            </tr>
+            <tr>
+              <th scope="row" rowspan="2">광중합형 복합레진 충전 · 파절 등</th>
+              <td>레진 코어</td>
+              <td class="num">100,000</td>
+            </tr>
+            <tr>
+              <td>레진 충전(전치부)</td>
+              <td class="num">400,000</td>
+            </tr>
+            <tr>
+              <th scope="row">치과임플란트(1치당) · Zirconia</th>
+              <td>임플란트 1차 수술</td>
+              <td class="num">1,100,000</td>
+            </tr>
+            <tr>
+              <th scope="row">크라운 · Zirconia</th>
+              <td>Zirconia Cr</td>
+              <td class="num">500,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fee-note">표의 금액은 의료기관이 건강보험심사평가원에 신고해 공개된 비급여 가격입니다. 실제 진료비는 구강 상태와 치료 범위에 따라 달라질 수 있으며, 정확한 비용은 구강 상태에 따라 진료 후 안내됩니다. 공개되지 않은 비급여 항목과 진료 전 예상 비용은 전화(043-920-7771)나 진료 상담으로 문의하실 수 있습니다.</p>
     </section>
 
     <section id="cases" aria-labelledby="cases-title">
